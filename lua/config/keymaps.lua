@@ -43,3 +43,6 @@ map("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
 -- compile-mode
 map("n", "<leader>c", "<CMD>:Compile<CR>", { desc = "Enter Compile Mode" })
 map("n", "<leader>rc", "<CMD>:Recompile<CR>", { desc = "Recompile" })
+
+--format
+map("n", "<leader>f", function() vim.lsp.buf.format { async = true } end, { desc = "Format via LSP" })
