@@ -28,15 +28,18 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
 vim.opt.completeopt = { "menuone", "noselect", "popup" }
 
 
--- from sylvian franklins setup
+-- doesn't need it if blink.cmp plugin is installed
+-- autotrigger completions
 -- vim.api.nvim_create_autocmd('LspAttach', {
---     callback = function(ev)
---         local client = vim.lsp.get_client_by_id(ev.data.client_id)
+--     callback = function(args)
+--         local client = vim.lsp.get_client_by_id(args.data.client_id)
 --         if client:supports_method('textDocument/completion') then
---             vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+--             vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
 --         end
 --     end,
 -- })
+
+-- This enabels C++ syntax highlighting, lsp etc. for .tpp files
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
     pattern = "*.tpp",
     callback = function()
