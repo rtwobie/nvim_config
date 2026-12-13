@@ -12,7 +12,10 @@ map("n", "<CR>", "o<Esc>")
 -- map("n", "<C-s>", "<cmd>w<cr>")
 
 -- Yank into clipboard
+-- Yank Entire line:
 map({ "n", "v", "x" }, "<leader>Y", '"+Y')
+-- Yank selection
+map({ "n", "v", "x" }, "<leader>y", '"+y')
 
 -- move lines with Alt
 map("v", "<M-j>", ":m '>+1<CR>gv=gv")
@@ -33,7 +36,8 @@ map("n", "<M-h>", "xhhp")
 -- fzf-lua
 map("n", "<leader>ff", "<CMD>:FzfLua files<CR>", { desc = "Find file" })
 map("n", "<leader>fb", "<CMD>:FzfLua buffers<CR>", { desc = "Find buffers" })
-map("n", "<leader>fgr", "<CMD>:FzfLua grep<CR>", { desc = "Find by live grep" })
+map("n", "<leader>fgl", "<CMD>:FzfLua live_grep<CR>", { desc = "Find by live grep" })
+map("n", "<leader>fgr", "<CMD>:FzfLua grep<CR>", { desc = "Find by grep" })
 map("n", "<leader>fgw", "<CMD>:FzfLua grep_cword<CR>", { desc = "Find by current word" })
 map("n", "<leader>fgW", "<CMD>:FzfLua grep_cWORD<CR>", { desc = "Find by current WORD" })
 
